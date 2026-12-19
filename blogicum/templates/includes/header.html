@@ -20,10 +20,12 @@
           </li>
           {% if user.is_authenticated %}
             <div class="btn-group" role="group" aria-label="Basic outlined example">
-              <button type="button" class="btn btn-outline-primary"><a class="text-decoration-none text-reset"
-                  href="{% url 'blog:create_post' %}">Написать пост</a></button>
-              <button type="button" class="btn btn-outline-primary"><a class="text-decoration-none text-reset"
-                  href="{% url 'blog:profile' user.username %}">{{ user.username }}</a></button>
+              <button type="button" class="btn btn-outline-primary">
+                <a class="text-decoration-none text-reset" href="{% url 'blog:create_post' %}">Написать пост</a>
+              </button>
+              <button type="button" class="btn btn-outline-primary">
+                {{ user.username }}
+              </button>
               <form method="post" action="{% url 'logout' %}" class="d-inline">
                 {% csrf_token %}
                 <button type="submit" class="btn btn-outline-primary">Выйти</button>
@@ -31,10 +33,12 @@
             </div>
           {% else %}
             <div class="btn-group" role="group" aria-label="Basic outlined example">
-              <button type="button" class="btn btn-outline-primary"><a class="text-decoration-none text-reset"
-                  href="{% url 'login' %}">Войти</a></button>
-              <button type="button" class="btn btn-outline-primary"><a class="text-decoration-none text-reset"
-                  href="{% url 'registration' %}">Регистрация</a></button>
+              <button type="button" class="btn btn-outline-primary">
+                <a class="text-decoration-none text-reset" href="{% url 'login' %}">Войти</a>
+              </button>
+              <button type="button" class="btn btn-outline-primary">
+                <a class="text-decoration-none text-reset" href="{% url 'registration' %}">Регистрация</a>
+              </button>
             </div>
           {% endif %}
         </ul>
